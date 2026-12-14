@@ -239,8 +239,8 @@ libc_submatches_are_portable(MetaRegex *regex) {
 }
 
 static int32
-run_libc_one(regex_t *compiled, char *input, MetaRegexMatch *pmatch,
-             int32 pmatch_len, bool extract) {
+run_libc_one(regex_t *compiled, char *input,
+             MetaRegexMatch *pmatch, int32 pmatch_len, bool extract) {
     regmatch_t libc_pmatch[MAX_MATCHES];
     regmatch_t *pmatch_ptr = NULL;
     int64 nmatch = 0;

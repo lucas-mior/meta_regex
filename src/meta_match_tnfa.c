@@ -328,8 +328,8 @@ match_tnfa_at_end(uint8 *input, int32 input_len, int32 pos) {
 }
 
 static int32
-match_tnfa_assertion_matches(enum MetaTnfaTransitionKind kind, uint8 *input,
-                             int32 input_len, int32 pos) {
+match_tnfa_assertion_matches(enum MetaTnfaTransitionKind kind,
+                             uint8 *input, int32 input_len, int32 pos) {
     int32 prev_is_w = 0;
     int32 curr_is_w = 0;
 
@@ -365,8 +365,8 @@ match_tnfa_transition_is_zero_width(MetaTnfaTransition *tr) {
 }
 
 static int32
-match_tnfa_zero_width_enabled(MetaTnfaTransition *tr, uint8 *input,
-                              int32 input_len, int32 pos) {
+match_tnfa_zero_width_enabled(MetaTnfaTransition *tr,
+                              uint8 *input, int32 input_len, int32 pos) {
     if (tr->kind == META_TNFA_TRANS_EPSILON) {
         return 1;
     }
@@ -524,8 +524,8 @@ match_tnfa_push_config(MetaTnfaConfig *dst_configs, int32 *dst_tags,
 }
 
 static int32
-match_tnfa_epsilon_closure(MetaTnfa *tnfa, int32 use_state_slices, uint8 *input,
-                           int32 input_len, int32 pos,
+match_tnfa_epsilon_closure(MetaTnfa *tnfa, int32 use_state_slices,
+                           uint8 *input, int32 input_len, int32 pos,
                            MetaTnfaConfig *input_configs, int32 *input_tags,
                            int32 input_count, MetaTnfaConfig *output_configs,
                            int32 *output_tags, MetaTnfaConfig *stack,
@@ -650,8 +650,9 @@ match_tnfa_symbol_transition_matches(MetaTnfaTransition *tr, int32 c) {
 }
 
 static int32
-match_tnfa_step(MetaTnfa *tnfa, int32 use_state_slices, uint8 *input,
-                int32 input_len, int32 pos, MetaTnfaConfig *closed_configs,
+match_tnfa_step(MetaTnfa *tnfa, int32 use_state_slices,
+                uint8 *input, int32 input_len, int32 pos,
+                MetaTnfaConfig *closed_configs,
                 int32 *closed_tags, int32 closed_count,
                 MetaTnfaConfig *next_configs, int32 *next_tags, uint8 *seen,
                 int32 tag_count) {
@@ -765,8 +766,8 @@ match_tnfa_saved_tag_value(MetaTnfa *tnfa, int32 *saved_tags, int32 tag_id,
 
 static void
 match_tnfa_fill_pmatch(MetaRegex *regex, int32 start_pos, int32 end_pos,
-                       int32 *saved_tags, MetaRegexMatch *pmatch,
-                       int32 pmatch_len) {
+                       int32 *saved_tags,
+                       MetaRegexMatch *pmatch, int32 pmatch_len) {
     MetaTnfa *tnfa = regex->tnfa;
 
     if (pmatch == NULL || pmatch_len <= 0) {

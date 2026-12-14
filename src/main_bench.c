@@ -328,8 +328,8 @@ bench_report_mismatch(char *block, BenchRegexBucket *regex_bucket,
 }
 
 static int32
-bench_run_libc_one(regex_t *compiled, char *input, MetaRegexMatch *pmatch,
-                   int32 pmatch_len, bool extract) {
+bench_run_libc_one(regex_t *compiled, char *input,
+                   MetaRegexMatch *pmatch, int32 pmatch_len, bool extract) {
     regmatch_t libc_pmatch[BENCH_MAX_MATCHES];
     regmatch_t *pmatch_ptr = NULL;
     int64 nmatch = 0;
@@ -364,8 +364,9 @@ bench_run_libc_one(regex_t *compiled, char *input, MetaRegexMatch *pmatch,
 
 static int32
 bench_run_meta_dispatch_one(MetaRegex *regex, char *input, int32 input_len,
-                            enum Matcher enabled, MetaRegexMatch *pmatch,
-                            int32 pmatch_len, bool extract) {
+                            enum Matcher enabled,
+                            MetaRegexMatch *pmatch, int32 pmatch_len,
+                            bool extract) {
     MetaRegexMatch *pmatch_ptr = NULL;
     int32 nmatch = 0;
 
@@ -381,8 +382,9 @@ bench_run_meta_dispatch_one(MetaRegex *regex, char *input, int32 input_len,
 
 static int32
 bench_run_meta_matcher_one(MetaRegex *regex, char *input, int32 input_len,
-                           enum Matcher matcher, MetaRegexMatch *pmatch,
-                           int32 pmatch_len, bool extract) {
+                           enum Matcher matcher,
+                           MetaRegexMatch *pmatch, int32 pmatch_len,
+                           bool extract) {
     MetaRegexMatch *pmatch_ptr = NULL;
     int32 nmatch = 0;
 
