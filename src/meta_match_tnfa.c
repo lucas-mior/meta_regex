@@ -35,29 +35,31 @@ typedef struct MetaTnfaConfig {
     int32 state;
 } MetaTnfaConfig;
 
-static int32 match_tnfa_can_use_state_slices(MetaTnfa *tnfa);
-static void match_tnfa_init_tags(int32 *tag_values, int32 tag_count);
-static int32 *match_tnfa_tag_row(int32 *tag_storage, int32 tag_count,
-                                 int32 index);
-static int32 match_tnfa_epsilon_closure(
-    MetaTnfa *tnfa, int32 use_state_slices, uint8 *input, int32 input_len,
-    int32 pos, MetaTnfaConfig *input_configs, int32 *input_tags,
-    int32 input_count, MetaTnfaConfig *output_configs, int32 *output_tags,
-    MetaTnfaConfig *stack, int32 *stack_tags, int32 stack_cap,
-    uint8 *closed_seen, int32 *edge_indices, int32 *work_tags, int32 tag_count);
-static int32 match_tnfa_find_accept(MetaTnfa *tnfa, MetaTnfaConfig *configs,
-                                    int32 config_count);
-static int32 match_tnfa_at_end(uint8 *input, int32 input_len, int32 pos);
+static int32 match_tnfa_can_use_state_slices(MetaTnfa *);
+static void match_tnfa_init_tags(int32 *, int32);
+static int32 *match_tnfa_tag_row(int32 *, int32 tag_count, int32 index);
+static int32 match_tnfa_epsilon_closure(MetaTnfa *, int32 use_state_slices,
+                                        uint8 *input, int32 input_len,
+                                        int32 pos,
+                                        MetaTnfaConfig *input_configs,
+                                        int32 *input_tags, int32 input_count,
+                                        MetaTnfaConfig *output_configs,
+                                        int32 *output_tags,
+                                        MetaTnfaConfig *stack,
+                                        int32 *stack_tags, int32 stack_cap,
+                                        uint8 *closed_seen, int32 *edge_indices,
+                                        int32 *work_tags, int32 tag_count);
+static int32 match_tnfa_find_accept(MetaTnfa *, MetaTnfaConfig *, int32);
+static int32 match_tnfa_at_end(uint8 *, int32 input_len, int32 pos);
 static void match_tnfa_save_accept(int32 *accept_tags, int32 *saved_tags,
-                                   int32 tag_count);
-static int32 match_tnfa_step(MetaTnfa *tnfa, int32 use_state_slices,
+                                   int32);
+static int32 match_tnfa_step(MetaTnfa *, int32 use_state_slices,
                              uint8 *input, int32 input_len, int32 pos,
                              MetaTnfaConfig *closed_configs, int32 *closed_tags,
                              int32 closed_count, MetaTnfaConfig *next_configs,
                              int32 *next_tags, uint8 *seen, int32 tag_count);
-static void match_tnfa_fill_pmatch(MetaRegex *regex, int32 start_pos,
-                                   int32 end_pos, int32 *saved_tags,
-                                   MetaRegexMatch *pmatch, int32 pmatch_len);
+static void match_tnfa_fill_pmatch(MetaRegex *, int32 start_pos, int32 end_pos,
+                                   int32 *, MetaRegexMatch *, int32 pmatch_len);
 
 static int32
 match_tnfa(MetaRegex *regex, uint8 *input, int32 input_len, int32 start_pos,

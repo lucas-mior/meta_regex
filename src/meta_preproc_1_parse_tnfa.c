@@ -359,7 +359,7 @@ tnfa_fixed_find_group_end(ParsedOp *ops, int32 ops_count, int32 start) {
     return tnfa_find_group_end(ops, ops_count, start);
 }
 
-static int32 tnfa_fixed_length_range(ParsedOp *ops, int32 ops_count,
+static int32 tnfa_fixed_length_range(ParsedOp *, int32 ops_count,
                                      int32 start, int32 end);
 
 static int32

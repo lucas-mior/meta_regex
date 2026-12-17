@@ -202,9 +202,8 @@ typedef struct RegexList {
     int32 capacity;
 } RegexList;
 
-static RegexList parse_source_code(char *buffer, int32 source_len);
-static void generate_source_code(char *source, int64 source_len,
-                                 RegexList *list, FILE *out);
-static int32 tnfa_tag_is_fixed(ParsedTnfa *tnfa, int32 tag);
+static RegexList parse_source_code(char *, int32);
+static void generate_source_code(char *, int64, RegexList *, FILE *);
+static int32 tnfa_tag_is_fixed(ParsedTnfa *, int32);
 
 #endif /* META_PREPROC_H */

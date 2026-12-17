@@ -73,25 +73,23 @@ typedef struct LazyDfa {
     LazyDfaState states[META_MAX_LAZY_DFA_STATES];
 } LazyDfa;
 
-static void compute_core_transitions(MetaOp *ops,
-                                     NfaStateSet *current_closed_set,
+static void compute_core_transitions(MetaOp *, NfaStateSet *current_closed_set,
                                      int32 pc_words, int32 c,
                                      NfaStateSet *next_core_set);
-static void lazy_dfa_init_state(LazyDfaState *state, LazyDfaKey key);
-static void lazy_dfa_ensure_closure(MetaRegex *regex, LazyDfa *ldfa,
-                                    LazyDfaState *state, int32 curr_is_word);
-static void lazy_dfa_compute_closure_from_key(MetaRegex *regex, LazyDfa *ldfa,
-                                              LazyDfaKey *key, NfaStateSet *set,
-                                              int32 *is_accepting,
-                                              int32 curr_is_word);
+static void lazy_dfa_init_state(LazyDfaState *, LazyDfaKey);
+static void lazy_dfa_ensure_closure(MetaRegex *, LazyDfa *, LazyDfaState *,
+                                    int32);
+static void lazy_dfa_compute_closure_from_key(MetaRegex *, LazyDfa *,
+                                              LazyDfaKey *, NfaStateSet *,
+                                              int32 *, int32);
 static void lazy_dfa_push_pc(int32 *stack, int32 *stack_ptr, int32 pc,
                              int32 op_count);
-static int32 lazy_dfa_get_or_add_state(LazyDfa *ldfa, LazyDfaKey *key);
-static void lazy_dfa_init_start_states(MetaRegex *regex, LazyDfa *ldfa);
-static int32 lazy_dfa_op_count(MetaRegex *regex);
-static int32 lazy_dfa_pc_words(int32 op_count);
-static int32 lazy_dfa_ctz32(uint32 word);
-static int32 lazy_dfa_set_is_empty(NfaStateSet *set, int32 pc_words);
+static int32 lazy_dfa_get_or_add_state(LazyDfa *, LazyDfaKey *);
+static void lazy_dfa_init_start_states(MetaRegex *, LazyDfa *);
+static int32 lazy_dfa_op_count(MetaRegex *);
+static int32 lazy_dfa_pc_words(int32);
+static int32 lazy_dfa_ctz32(uint32);
+static int32 lazy_dfa_set_is_empty(NfaStateSet *, int32);
 
 static uint32
 lazy_dfa_uses_context(MetaRegex *regex) {
