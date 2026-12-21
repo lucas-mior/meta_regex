@@ -138,11 +138,60 @@ meta_build_exe() {
     fi
 }
 
-if common_outdated "$preproc_exe" \
-    src/meta_regex.h src/meta_preproc.h src/meta_preproc*.c; then
+meta_check_preproc() {
+    preproc_cc_prof=$(common_cdepends_compiler_profile "$CC")
+    preproc_os_prof=$(common_cdepends_os_profile "$(uname -s)")
+    preproc_debug=0
+    case "$mode" in
+    debug|debug-fast)
+        preproc_debug=1
+        ;;
+    esac
+    set -- -I. -Isrc -Icbase "-DDEBUGGING=$preproc_debug" \
+        --source src/meta_preproc_0_main.c \
+        --key "$CC" --key "$CPPFLAGS" --key "$CFLAGS" --key "$LDFLAGS"
+    if [ -n "$preproc_cc_prof" ]; then
+        set -- --compiler "$preproc_cc_prof" "$@"
+    fi
+    if [ -n "$preproc_os_prof" ]; then
+        set -- --os "$preproc_os_prof" "$@"
+    fi
+    common_cdepends_check "$preproc_exe" "" "$@"
+}
+
+meta_gen_header() {
+    gen_out=$1
+    gen_in=$2
+
+    common_cdepends_check "$gen_out" "" \
+        --dep "$gen_in" --dep "$preproc_exe" --key meta_preproc
+    if [ "$COMMON_CDEPENDS_VERDICT" = stale ]; then
+        "./$preproc_exe" "$gen_in" > "${gen_out}.tmp"
+        mv -f "${gen_out}.tmp" "$gen_out"
+        common_cdepends_record "$gen_out" ""
+    fi
+}
+
+meta_gen_patterns() {
+    set -- --dep process_patterns.sh --key process_patterns
+    for pat_file in "$dir/0patterns"/*; do
+        if [ -f "$pat_file" ]; then
+            set -- "$@" --dep "$pat_file"
+        fi
+    done
+    common_cdepends_check "gen/main_bench_patterns.h" "" "$@"
+    if [ "$COMMON_CDEPENDS_VERDICT" = stale ]; then
+        ./process_patterns.sh gen/main_bench_patterns.h "$dir/0patterns"
+        common_cdepends_record "gen/main_bench_patterns.h" ""
+    fi
+}
+
+meta_check_preproc
+if [ "$COMMON_CDEPENDS_VERDICT" = stale ]; then
     trace_on
     meta_build_exe "$preproc_exe" src/meta_preproc_0_main.c
     trace_off
+    common_cdepends_record "$preproc_exe" ""
 else
     printf "Preprocessor is up to date.\n"
 fi
@@ -153,32 +202,11 @@ fi
 
 printf "\nChecking generated files...\n"
 
-if common_outdated "gen/main_tests_array2.h" \
-    src/main_tests_array.h "$preproc_exe"; then
-    ./$preproc_exe src/main_tests_array.h > gen/main_tests_array2.h
-fi
-
-if common_outdated "gen/main_standalone_cases2.h" \
-    src/main_standalone_cases.h "$preproc_exe"; then
-    ./$preproc_exe src/main_standalone_cases.h \
-        > gen/main_standalone_cases2.h
-fi
-
-if common_outdated "gen/main_bench_regexes2.h" \
-    src/main_bench_regexes.h "$preproc_exe"; then
-    ./$preproc_exe src/main_bench_regexes.h > gen/main_bench_regexes2.h
-fi
-
-if common_outdated "gen/main_bench_patterns.h" \
-    process_patterns.sh "$dir/0patterns"/*; then
-    ./process_patterns.sh gen/main_bench_patterns.h "$dir/0patterns"
-fi
-
-if common_outdated "gen/main_bench_patterns2.h" \
-    gen/main_bench_patterns.h "$preproc_exe"; then
-    ./$preproc_exe gen/main_bench_patterns.h \
-        > gen/main_bench_patterns2.h
-fi
+meta_gen_header "gen/main_tests_array2.h" src/main_tests_array.h
+meta_gen_header "gen/main_standalone_cases2.h" src/main_standalone_cases.h
+meta_gen_header "gen/main_bench_regexes2.h" src/main_bench_regexes.h
+meta_gen_patterns
+meta_gen_header "gen/main_bench_patterns2.h" gen/main_bench_patterns.h
 
 test_exe=bin/meta_test
 bench_exe=bin/meta_bench
