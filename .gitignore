@@ -21,3 +21,4 @@ cmeta
 .cache/
 *.bin
 .cache
+cbase/cdepends
