@@ -285,6 +285,7 @@ tdfa_epsilon_closure(ParsedTnfa *tnfa, int32 tag_count,
 
         if (output_count >= work_capacity) {
             return -1;
+
         }
 
         output_configs[output_count] = cfg;
@@ -769,6 +770,7 @@ build_tdfa_from_tnfa(ParsedTdfa *tdfa, ParsedTnfa *tnfa) {
             if (work_count < 0) {
                 return false;
             }
+
             if (work_count == 0) {
                 continue;
             }

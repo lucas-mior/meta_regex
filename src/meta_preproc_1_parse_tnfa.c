@@ -129,6 +129,7 @@ tnfa_collect_branches(ParsedOp *ops, int32 start, int32 end,
         } else if (ops[i].type == META_OP_ALTERNATION && depth == 0) {
             if (count >= max_branches) {
                 return 0;
+
             }
 
             branch_starts[count] = current_start;
@@ -406,6 +407,7 @@ tnfa_fixed_length_branch(ParsedOp *ops, int32 ops_count, int32 start,
             if (q == META_OP_STAR || q == META_OP_PLUS
                 || q == META_OP_OPTIONAL) {
                 return -1;
+
             }
             if (q == META_OP_BOUNDED) {
                 if (ops[next].min != ops[next].max) {
@@ -544,6 +546,7 @@ build_tnfa_from_ops(ParsedTnfa *tnfa, ParsedOp *ops, int32 ops_count,
     if (top_branch_count == 0) {
         return false;
     }
+
     if (top_branch_count > 1) {
         int32 start = tnfa_new_state(tnfa);
         if (start < 0) {
