@@ -19,6 +19,7 @@ tnfa_new_state(ParsedTnfa *tnfa) {
     if (state >= preproc_config.max_tnfa_states) {
         return -1;
     }
+
     tnfa->states[state].first_transition = -1;
     tnfa->states[state].transition_count = 0;
     tnfa->num_states += 1;
@@ -129,6 +130,7 @@ tnfa_collect_branches(ParsedOp *ops, int32 start, int32 end,
             if (count >= max_branches) {
                 return 0;
             }
+
             branch_starts[count] = current_start;
             branch_ends[count] = i;
             count += 1;
@@ -139,6 +141,7 @@ tnfa_collect_branches(ParsedOp *ops, int32 start, int32 end,
     if (count >= max_branches) {
         return 0;
     }
+
     branch_starts[count] = current_start;
     branch_ends[count] = end;
     count += 1;
@@ -166,6 +169,7 @@ tnfa_collect_tags_in_range(ParsedOp *ops, int32 start, int32 end, int32 *tags,
             if (count >= max_tags) {
                 return -1;
             }
+
             tags[count] = tag;
             count += 1;
         }
@@ -380,6 +384,7 @@ tnfa_fixed_length_branch(ParsedOp *ops, int32 ops_count, int32 start,
             if (group_end >= end) {
                 return -1;
             }
+
             atom_len = tnfa_fixed_length_range(ops, ops_count,
                                                i + 1, group_end);
             if (atom_len < 0) {
@@ -406,6 +411,7 @@ tnfa_fixed_length_branch(ParsedOp *ops, int32 ops_count, int32 start,
                 if (ops[next].min != ops[next].max) {
                     return -1;
                 }
+
                 atom_len *= ops[next].min;
                 next += 1;
             }
@@ -543,6 +549,7 @@ build_tnfa_from_ops(ParsedTnfa *tnfa, ParsedOp *ops, int32 ops_count,
         if (start < 0) {
             return false;
         }
+
         tnfa->start_state = start;
         if (!tnfa_add_choice_branches(tnfa, ops, branch_starts, branch_ends,
                                       top_branch_count, start,

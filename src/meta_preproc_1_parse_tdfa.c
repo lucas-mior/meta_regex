@@ -262,6 +262,7 @@ tdfa_epsilon_closure(ParsedTnfa *tnfa, int32 tag_count,
         if (stack_count >= work_capacity) {
             return -1;
         }
+
         stack[stack_count] = input_configs[i];
         stack_count += 1;
     }
@@ -285,6 +286,7 @@ tdfa_epsilon_closure(ParsedTnfa *tnfa, int32 tag_count,
         if (output_count >= work_capacity) {
             return -1;
         }
+
         output_configs[output_count] = cfg;
         output_count += 1;
 
@@ -314,6 +316,7 @@ tdfa_epsilon_closure(ParsedTnfa *tnfa, int32 tag_count,
             if (stack_count >= work_capacity) {
                 return -1;
             }
+
             stack[stack_count] = next;
             stack_count += 1;
         }
@@ -473,6 +476,7 @@ tdfa_add_state(TdfaBuildState *states, ParsedTdfa *tdfa, ParsedTnfa *tnfa,
         if (end > preproc_config.max_tdfa_transition_index_entries) {
             return -1;
         }
+
         for (int32 i = base; i < end; i += 1) {
             tdfa->transition_index[i] = -1;
         }
@@ -512,6 +516,7 @@ tdfa_add_state(TdfaBuildState *states, ParsedTdfa *tdfa, ParsedTnfa *tnfa,
                 if (*next_register > preproc_config.max_tdfa_registers) {
                     return -1;
                 }
+
                 regs[t] = *next_register;
                 *next_register += 1;
             }
@@ -676,6 +681,7 @@ build_tdfa_from_tnfa(ParsedTdfa *tdfa, ParsedTnfa *tnfa) {
         || edge_indices == NULL) {
         return false;
     }
+
     memset64(build_states, 0,
              SIZEOF(*build_states)*preproc_config.max_tdfa_states);
 
@@ -732,6 +738,7 @@ build_tdfa_from_tnfa(ParsedTdfa *tdfa, ParsedTnfa *tnfa) {
                            tag_count, &next_register, 0, 0) != 0) {
             return false;
         }
+
         tdfa->start_state = 0;
         tdfa->start_state_nw_nw = 0;
         tdfa->start_state_nw_w = 0;
@@ -807,6 +814,7 @@ build_tdfa_from_tnfa(ParsedTdfa *tdfa, ParsedTnfa *tnfa) {
                                               closed_count, tag_count)) {
                     return false;
                 }
+
                 tdfa_normalize_ops(tdfa, first_op);
                 op_count = tdfa->num_ops - first_op;
 

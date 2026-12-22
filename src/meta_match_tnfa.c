@@ -558,6 +558,7 @@ match_tnfa_epsilon_closure(MetaTnfa *tnfa, int32 use_state_slices,
         if (stack_count >= stack_cap) {
             return -1;
         }
+
         match_tnfa_push_config(stack, stack_tags, stack_count, input_configs,
                                input_tags, i, tag_count);
         stack_count += 1;
@@ -588,6 +589,7 @@ match_tnfa_epsilon_closure(MetaTnfa *tnfa, int32 use_state_slices,
         if (output_count >= tnfa->num_states) {
             return -1;
         }
+
         output_configs[output_count] = cfg;
         match_tnfa_copy_tags(match_tnfa_tag_row(output_tags, tag_count,
                                                 output_count),
@@ -664,6 +666,7 @@ match_tnfa_step(MetaTnfa *tnfa, int32 use_state_slices,
     if (pos < 0 || pos >= input_len || input[pos] == '\0') {
         return 0;
     }
+
     c = input[pos];
 
     memset64(seen, 0, tnfa->num_states);

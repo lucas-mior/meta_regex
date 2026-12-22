@@ -223,11 +223,13 @@ bench_matcher_supports_regex(MetaRegex *regex, enum Matcher matcher,
         if (regex->tnfa == NULL) {
             return 0;
         }
+
         break;
     case MATCHER_TDFA:
         if (regex->tdfa == NULL) {
             return 0;
         }
+
         break;
     case MATCHER_LAZY_DFA:
         break;
@@ -235,6 +237,7 @@ bench_matcher_supports_regex(MetaRegex *regex, enum Matcher matcher,
         if (regex->static_dfa == NULL) {
             return 0;
         }
+
         break;
     case MATCHER_LAST:
     case MATCHER_NONE:
@@ -256,6 +259,7 @@ bench_clear_pmatch(MetaRegexMatch *pmatch, int32 pmatch_len) {
     if (pmatch == NULL) {
         return;
     }
+
     for (int32 i = 0; i < pmatch_len; i += 1) {
         pmatch[i].rm_so = -1;
         pmatch[i].rm_eo = -1;

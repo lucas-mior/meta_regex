@@ -103,6 +103,7 @@ clear_pmatch(MetaRegexMatch *pmatch, int32 pmatch_len) {
     if (pmatch == NULL) {
         return;
     }
+
     for (int32 i = 0; i < pmatch_len; i += 1) {
         pmatch[i].rm_so = -1;
         pmatch[i].rm_eo = -1;

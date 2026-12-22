@@ -62,7 +62,6 @@ bench_length_class_max(enum BenchRegexLengthClass c) {
 }
 
 static BenchRegexCase bench_regex_cases[] = {
-
     /* BENCH_LEN_1_8: 50 cases */
     { R(".") },
     { R("..") },
@@ -275,7 +274,6 @@ static BenchRegexCase bench_regex_cases[] = {
 #define BENCH_REGEX_CASE_COUNT LENGTH(bench_regex_cases)
 
 static BenchRegexCase bench_regex_backref_cases[] = {
-
     /* BENCH_LEN_1_8: 20 cases */
     { R("([a-z]*)\\1") },
     { R(".([0-9]*)\\1") },

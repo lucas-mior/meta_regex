@@ -100,6 +100,7 @@ sort_alternations(ParsedOp *ops, int32 count) {
             if (num_branches >= PREPROC_MAX_BRANCHES - 1) {
                 return;
             }
+
             branch_starts[num_branches] = current_start;
             branch_ends[num_branches] = j;
 
@@ -187,6 +188,7 @@ compute_first_set(ParsedOp *ops, int32 pc, int32 temp_ops_count, uint8 *fastmap,
     if (visited[pc]) {
         return 0;
     }
+
     visited[pc] = 1;
 
     type = ops[pc].type;
