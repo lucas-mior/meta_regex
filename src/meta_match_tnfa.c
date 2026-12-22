@@ -589,7 +589,6 @@ match_tnfa_epsilon_closure(MetaTnfa *tnfa, int32 use_state_slices,
 
         if (output_count >= tnfa->num_states) {
             return -1;
-
         }
 
         output_configs[output_count] = cfg;

@@ -228,7 +228,6 @@ bench_matcher_supports_regex(MetaRegex *regex, enum Matcher matcher,
     case MATCHER_TDFA:
         if (regex->tdfa == NULL) {
             return 0;
-
         }
 
         break;

@@ -187,7 +187,6 @@ compute_first_set(ParsedOp *ops, int32 pc, int32 temp_ops_count, uint8 *fastmap,
     }
     if (visited[pc]) {
         return 0;
-
     }
 
     visited[pc] = 1;
