@@ -133,7 +133,7 @@ btnfa_backref_matches_at(uint8 *input, uint8 *backref_ptr, int32 backref_len) {
     if (backref_len < 0) {
         return 0;
     }
-    if (backref_len == 0) {
+    if (backref_len <= 0) {
         return 1;
     }
     return strncmp32((char *)input, (char *)backref_ptr, backref_len) == 0;
@@ -260,7 +260,7 @@ match_btnfa(MetaRegex *regex, uint8 *string, int32 string_len, int32 offset,
 
                 if (memo) {
                     int32 in_idx = (int32)(input - string);
-                    if (in_idx >= 0 && in_idx <= string_len) {
+                    if (BETWEEN(in_idx, 0, string_len)) {
                         int32 word_idx = in_idx*META_PC_WORDS + (pc_idx / 32);
                         int32 bit_idx = pc_idx % 32;
 
@@ -366,7 +366,7 @@ match_btnfa(MetaRegex *regex, uint8 *string, int32 string_len, int32 offset,
                     max_req = pc[1].max;
                 }
 
-                if (backref_len == 0) {
+                if (backref_len <= 0) {
                     if (min_req >= 0) {
                         if (!btnfa_quick_lookahead_fails(next_ops, input)) {
                             btnfa_stack_push(&stack, &stack_cap, &stack_ptr,

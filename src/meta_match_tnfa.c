@@ -114,7 +114,7 @@ match_tnfa(MetaRegex *regex, uint8 *input, int32 input_len, int32 start_pos,
 
     tnfa = regex->tnfa;
     if (tnfa->num_states <= 0 || tnfa->num_states > META_MAX_TNFA_STATES
-        || tnfa->num_tags < 0 || tnfa->num_tags > META_MAX_TNFA_TAGS
+        || !BETWEEN(tnfa->num_tags, 0, META_MAX_TNFA_TAGS)
         || tnfa->num_transitions < 0
         || (tnfa->num_transitions > 0 && tnfa->transitions == NULL)
         || tnfa->start_state < 0 || tnfa->start_state >= tnfa->num_states
@@ -394,10 +394,9 @@ match_tnfa_can_use_state_slices(MetaTnfa *tnfa) {
             continue;
         }
 
-        if (state->transition_count < 0
-            || state->first_transition > tnfa->num_transitions
-            || state->transition_count
-                   > tnfa->num_transitions - state->first_transition) {
+        if (state->first_transition > tnfa->num_transitions
+            || !BETWEEN(state->transition_count, 0,
+                        tnfa->num_transitions - state->first_transition)) {
             return 0;
         }
 

@@ -19,33 +19,33 @@ populate_posix_class_mask(char *class_name, int32 class_name_len,
     for (int32 c = 0; c < META_ALPHABET_SIZE; c += 1) {
         bool match = false;
         if (STREQUAL(class_name, class_name_len, "alnum")) {
-            match = ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
-                     || (c >= '0' && c <= '9'));
+            match = (BETWEEN(c, 'a', 'z') || BETWEEN(c, 'A', 'Z')
+                     || BETWEEN(c, '0', '9'));
         } else if (STREQUAL(class_name, class_name_len, "alpha")) {
-            match = ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
+            match = (BETWEEN(c, 'a', 'z') || BETWEEN(c, 'A', 'Z'));
         } else if (STREQUAL(class_name, class_name_len, "digit")) {
-            match = (c >= '0' && c <= '9');
+            match = BETWEEN(c, '0', '9');
         } else if (STREQUAL(class_name, class_name_len, "space")) {
             match = (c == ' ' || c == '\t' || c == '\n' || c == '\r'
                      || c == '\v' || c == '\f');
         } else if (STREQUAL(class_name, class_name_len, "lower")) {
-            match = (c >= 'a' && c <= 'z');
+            match = BETWEEN(c, 'a', 'z');
         } else if (STREQUAL(class_name, class_name_len, "upper")) {
-            match = (c >= 'A' && c <= 'Z');
+            match = BETWEEN(c, 'A', 'Z');
         } else if (STREQUAL(class_name, class_name_len, "punct")) {
-            match = ((c >= 33 && c <= 47) || (c >= 58 && c <= 64)
-                     || (c >= 91 && c <= 96) || (c >= 123 && c <= 126));
+            match = (BETWEEN(c, 33, 47) || BETWEEN(c, 58, 64)
+                     || BETWEEN(c, 91, 96) || BETWEEN(c, 123, 126));
         } else if (STREQUAL(class_name, class_name_len, "xdigit")) {
-            match = ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')
-                     || (c >= 'A' && c <= 'F'));
+            match = (BETWEEN(c, '0', '9') || BETWEEN(c, 'a', 'f')
+                     || BETWEEN(c, 'A', 'F'));
         } else if (STREQUAL(class_name, class_name_len, "print")) {
-            match = (c >= 32 && c <= 126);
+            match = BETWEEN(c, 32, 126);
         } else if (STREQUAL(class_name, class_name_len, "graph")) {
-            match = (c >= 33 && c <= 126);
+            match = BETWEEN(c, 33, 126);
         } else if (STREQUAL(class_name, class_name_len, "blank")) {
             match = (c == ' ' || c == '\t');
         } else if (STREQUAL(class_name, class_name_len, "cntrl")) {
-            match = ((c >= 0 && c <= 31) || (c == 127));
+            match = (BETWEEN(c, 0, 31) || (c == 127));
         }
         if (match) {
             mask[c / 32] |= (1u << (c % 32));

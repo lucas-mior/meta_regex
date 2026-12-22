@@ -62,7 +62,7 @@ static void
 tdfa_normalize_ops(ParsedTdfa *tdfa, int32 first_op) {
     int32 write = first_op;
 
-    if (first_op < 0 || first_op > tdfa->num_ops) {
+    if (!BETWEEN(first_op, 0, tdfa->num_ops)) {
         return;
     }
 
@@ -626,7 +626,7 @@ build_tdfa_from_tnfa(ParsedTdfa *tdfa, ParsedTnfa *tnfa) {
     if (tdfa == NULL || tnfa == NULL) {
         return false;
     }
-    if (tnfa->num_tags < 0 || tnfa->num_tags > preproc_config.max_tnfa_tags
+    if (!BETWEEN(tnfa->num_tags, 0, preproc_config.max_tnfa_tags)
         || tnfa->num_states <= 0
         || tnfa->num_states > preproc_config.max_tnfa_states
         || tnfa->num_transitions < 0) {

@@ -610,7 +610,7 @@ build_tnfa_from_ops(ParsedTnfa *tnfa, ParsedOp *ops, int32 ops_count,
         } else if (op->type == META_OP_SPLIT) {
             int32 t1 = pc + op->value;
             int32 t2 = pc + op->min;
-            if (t1 < 0 || t1 > ops_count || t2 < 0 || t2 > ops_count) {
+            if (!BETWEEN(t1, 0, ops_count) || !BETWEEN(t2, 0, ops_count)) {
                 return false;
             }
             if (!tnfa_add_epsilon(tnfa, pc, t1, 1, META_TNFA_TAG_NONE)) {
@@ -650,7 +650,7 @@ build_tnfa_from_ops(ParsedTnfa *tnfa, ParsedOp *ops, int32 ops_count,
             }
         } else if (op->type == META_OP_JUMP) {
             int32 t1 = pc + op->value;
-            if (t1 < 0 || t1 > ops_count) {
+            if (!BETWEEN(t1, 0, ops_count)) {
                 return false;
             }
 
@@ -659,7 +659,7 @@ build_tnfa_from_ops(ParsedTnfa *tnfa, ParsedOp *ops, int32 ops_count,
                 int32 exit = t1 + ops[t1].min;
                 int32 loop_entry = tnfa_new_state(tnfa);
 
-                if (body < 0 || body > ops_count || exit < 0 || exit > ops_count
+                if (!BETWEEN(body, 0, ops_count) || !BETWEEN(exit, 0, ops_count)
                     || loop_entry < 0) {
                     return false;
                 }

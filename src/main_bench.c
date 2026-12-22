@@ -930,7 +930,7 @@ bench_parse_input_len_cap(char *s, int32 *out) {
     if (errno != 0 || end == s || *end != '\0') {
         return 0;
     }
-    if (value < 16 || value > BENCH_RANDOM_INPUT_MAX_LEN) {
+    if (!BETWEEN(value, 16, BENCH_RANDOM_INPUT_MAX_LEN)) {
         return 0;
     }
 

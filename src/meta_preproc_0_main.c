@@ -21,8 +21,8 @@ preproc_parse_int32(char *name, char *value, int32 min_value, int32 max_value) {
 
     errno = 0;
     parsed = strtol(value, &end, 10);
-    if (errno != 0 || end == value || *end != '\0' || parsed < min_value
-        || parsed > max_value) {
+    if (errno != 0 || end == value || *end != '\0'
+        || !BETWEEN(parsed, min_value, max_value)) {
         error("Invalid value for %s: %s. Expected an integer in [%d, %d].\n",
               name, value, min_value, max_value);
         exit(EXIT_FAILURE);

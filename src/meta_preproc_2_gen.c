@@ -46,13 +46,13 @@ compute_epsilon_closure(DfaSet *set, ParsedOp *ops, int32 ops_count,
         if (op->type == META_OP_SPLIT) {
             int32 t1 = pc + op->value;
             int32 t2 = pc + op->min;
-            if (t1 >= 0 && t1 <= ops_count
+            if (BETWEEN(t1, 0, ops_count)
                 && !(set->bits[t1 / 32] & (1u << (t1 % 32)))) {
                 set->bits[t1 / 32] |= (1u << (t1 % 32));
                 stack[stack_ptr] = t1;
                 stack_ptr += 1;
             }
-            if (t2 >= 0 && t2 <= ops_count
+            if (BETWEEN(t2, 0, ops_count)
                 && !(set->bits[t2 / 32] & (1u << (t2 % 32)))) {
                 set->bits[t2 / 32] |= (1u << (t2 % 32));
                 stack[stack_ptr] = t2;
@@ -60,7 +60,7 @@ compute_epsilon_closure(DfaSet *set, ParsedOp *ops, int32 ops_count,
             }
         } else if (op->type == META_OP_JUMP) {
             int32 t1 = pc + op->value;
-            if (t1 >= 0 && t1 <= ops_count
+            if (BETWEEN(t1, 0, ops_count)
                 && !(set->bits[t1 / 32] & (1u << (t1 % 32)))) {
                 set->bits[t1 / 32] |= (1u << (t1 % 32));
                 stack[stack_ptr] = t1;
