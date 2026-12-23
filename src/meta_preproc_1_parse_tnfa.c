@@ -222,9 +222,9 @@ tnfa_tag_occurs_in_range(ParsedOp *ops, int32 start, int32 end, int32 tag) {
 }
 
 static int32
-tnfa_filter_tags_without_prior_occurrence(ParsedOp *ops, int32 prior_start,
-                                          int32 prior_end, int32 *tags,
-                                          int32 tag_count) {
+tnfa_filter_tags_without_prior_occurrence(ParsedOp *ops,
+                                          int32 prior_start, int32 prior_end,
+                                          int32 *tags, int32 tag_count) {
     int32 write = 0;
 
     for (int32 i = 0; i < tag_count; i += 1) {
