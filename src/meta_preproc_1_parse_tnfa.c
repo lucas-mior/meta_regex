@@ -367,8 +367,8 @@ static int32 tnfa_fixed_length_range(ParsedOp *, int32 ops_count,
                                      int32 start, int32 end);
 
 static int32
-tnfa_fixed_length_branch(ParsedOp *ops, int32 ops_count, int32 start,
-                         int32 end) {
+tnfa_fixed_length_branch(ParsedOp *ops, int32 ops_count,
+                         int32 start, int32 end) {
     int32 total = 0;
 
     for (int32 i = start; i < end;) {
