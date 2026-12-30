@@ -385,6 +385,7 @@ match_lazy_dfa(MetaRegex *regex, uint8 *input, int32 input_len, int32 offset,
     int32 current_state_id;
     int32 last_accept = -1;
     int32 prev_is_word;
+
     (void)input_len;
 
     if (ldfa == NULL) {
