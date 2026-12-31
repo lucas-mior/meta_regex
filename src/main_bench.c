@@ -955,6 +955,7 @@ main(int32 argc, char **argv) {
     int64 now;
     int32 max_input_len = META_BENCH_MAX_INPUT_LEN;
     enum Matcher enabled = MATCHER_NONE;
+
     (void)argc;
     (void)argv;
 
